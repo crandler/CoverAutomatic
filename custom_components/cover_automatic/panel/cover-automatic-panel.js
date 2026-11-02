@@ -898,6 +898,10 @@ const CONDITION_PARAMS = {
 // evaluated in the editor preview (mirrors engine _CONTEXT_DEPENDENT_TYPES).
 const CONTEXT_DEPENDENT_TYPES = ["sun_on_facade", "temperature_comfort"];
 
+// Lock/vent position and tilt fields (cover sheet and settings): the WS
+// schemas reject values outside 0-100, so inputs are clamped before saving.
+const POSITION_FIELDS = new Set(["lock_position", "vent_position", "lock_tilt_position", "vent_tilt_position"]);
+
 const FACADE_PRESETS = {
   north: { start: 315, end: 45 },
   east: { start: 45, end: 135 },
@@ -5042,8 +5046,8 @@ class CoverAutomaticPanel extends HTMLElement {
         const n = value === "" ? NaN : Number(value);
         value = Number.isFinite(n) ? n : null;
       }
-      // Tilt fields: clamp to 0-100 like rule targets, the schema rejects other values
-      if (el.dataset.field === "lock_tilt_position" || el.dataset.field === "vent_tilt_position") {
+      // Position fields: clamp to 0-100, empty = null (global fallback)
+      if (POSITION_FIELDS.has(el.dataset.field)) {
         value = this._parsePos(el.value, null);
         el.value = value === null ? "" : String(value);
       }
@@ -5596,6 +5600,11 @@ class CoverAutomaticPanel extends HTMLElement {
       let val;
       if (input.type === "checkbox") {
         val = input.checked;
+      } else if (POSITION_FIELDS.has(field)) {
+        // Tilt: empty = no tilt control; lock/vent position is required, empty keeps the stored value
+        const fallback = field.endsWith("_tilt_position") ? null : this._config?.settings?.[field] ?? null;
+        val = this._parsePos(input.value, fallback);
+        input.value = val === null ? "" : String(val);
       } else if (input.type === "number") {
         val = input.value === "" ? null : parseFloat(input.value);
       } else {

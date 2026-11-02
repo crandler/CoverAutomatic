@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - The slat positions for an open or tilted window in the cover settings now only accept values from 0 to 100, like the defaults in the settings. Before, a value outside this range was saved and the slats did not move when the window was opened.
+- Lock and vent positions and slat positions outside 0 to 100 are now corrected to the nearest limit in the cover and global settings instead of silently not being saved. In the global settings, a single such value had discarded the whole section, and an emptied lock or vent position now keeps the previous value.
 
 ## [1.63.11] - 2026-10-27
 
