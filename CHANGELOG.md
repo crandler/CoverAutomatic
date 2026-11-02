@@ -5,6 +5,12 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.63.12] - 2026-11-02
+
+### Fixed
+
+- The slat positions for an open or tilted window in the cover settings now only accept values from 0 to 100, like the defaults in the settings. Before, a value outside this range was saved and the slats did not move when the window was opened.
+
 ## [1.63.11] - 2026-10-27
 
 ### Fixed

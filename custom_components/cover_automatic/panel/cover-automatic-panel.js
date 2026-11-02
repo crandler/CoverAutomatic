@@ -5042,6 +5042,11 @@ class CoverAutomaticPanel extends HTMLElement {
         const n = value === "" ? NaN : Number(value);
         value = Number.isFinite(n) ? n : null;
       }
+      // Tilt fields: clamp to 0-100 like rule targets, the schema rejects other values
+      if (el.dataset.field === "lock_tilt_position" || el.dataset.field === "vent_tilt_position") {
+        value = this._parsePos(el.value, null);
+        el.value = value === null ? "" : String(value);
+      }
       if (el.type === "text" && value === "") value = null;
       this._saveCoverField(el.dataset.id, el.dataset.field, value);
       return;

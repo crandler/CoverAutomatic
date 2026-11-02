@@ -969,6 +969,47 @@ class TestRuleTargetRange:
         assert schema(msg) == msg
 
 
+class TestCoverTiltRange:
+    """#259: per-cover lock/vent tilt outside 0-100 is rejected before it is stored.
+
+    The schema only required an int, settings/update already limited the global
+    defaults. Home Assistant rejects set_cover_tilt_position for such a value, so
+    the slats silently stayed put on every lock.
+    """
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("lock_tilt_position", 150),
+            ("lock_tilt_position", -1),
+            ("vent_tilt_position", 101),
+            ("vent_tilt_position", -5),
+        ],
+    )
+    def test_out_of_range_rejected(self, field, value) -> None:
+        import voluptuous as vol
+
+        schema = _registered_schema("cover/update")
+        msg = {"id": 1, "type": "cover_automatic/cover/update", "entity_id": "cover.test", field: value}
+
+        with pytest.raises(vol.Invalid):
+            schema(msg)
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            {"lock_tilt_position": 0, "vent_tilt_position": 0},
+            {"lock_tilt_position": 100, "vent_tilt_position": 100},
+            {"lock_tilt_position": None, "vent_tilt_position": None},
+        ],
+    )
+    def test_bounds_accepted(self, fields) -> None:
+        schema = _registered_schema("cover/update")
+        msg = {"id": 1, "type": "cover_automatic/cover/update", "entity_id": "cover.test", **fields}
+
+        assert schema(msg) == msg
+
+
 class TestApiReferenceValidation:
     """Tests for #136: reject ghost references to non-existent facades/covers."""
 
