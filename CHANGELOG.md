@@ -5,6 +5,14 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.63.14] - 2026-12-02
+
+### Changed
+
+- The panel no longer paints its own background, so themes that set a panel background (Home Assistant 2026.11 and newer) now show through.
+- Removed the dark-theme brand images that were identical to the regular ones. Home Assistant falls back to the regular images automatically.
+
+
 ## [1.63.13] - 2026-12-02
 
 ### Changed

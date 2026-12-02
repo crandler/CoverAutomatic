@@ -924,7 +924,6 @@ const PANEL_STYLES = `
     display: block;
     font-family: var(--paper-font-body1_-_font-family, Roboto, Noto, sans-serif);
     color: var(--primary-text-color, #212121);
-    background: var(--primary-background-color, #fafafa);
     --ca-primary: var(--primary-color, #03a9f4);
     /* Semantic role aliases (do not change values, just clarify intent at call site):
        --ca-action  = interactive UI (buttons, tabs, toggles, links) -> follows HA theme primary
