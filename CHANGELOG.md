@@ -5,6 +5,14 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.63.13] - 2026-12-02
+
+### Changed
+
+- The integration now declares its category (blinds and curtains), so it is sorted correctly in the Home Assistant Marketplace.
+- Tested against Home Assistant 2026.11.
+
+
 ## [1.63.12] - 2026-11-02
 
 ### Fixed

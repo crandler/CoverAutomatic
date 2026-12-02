@@ -264,13 +264,13 @@ Still stuck? [Open a bug report](https://github.com/crandler/CoverAutomatic/issu
 
 ## Version
 
-1.63.12
+1.63.13
 
 ## Changelog
 
 Full version history is maintained in [CHANGELOG.md](CHANGELOG.md), formatted per [Keep a Changelog](https://keepachangelog.com/).
 
-Latest release: [v1.63.12](https://github.com/crandler/CoverAutomatic/releases/tag/v1.63.12) (2026-11-02).
+Latest release: [v1.63.13](https://github.com/crandler/CoverAutomatic/releases/tag/v1.63.13) (2026-12-02).
 
 ## License
 
