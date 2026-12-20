@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "CoverAutomatic",
+        "description": "Añade la integración CoverAutomatic. Después de añadirla, configúralo todo en el panel de CoverAutomatic (barra lateral)."
+      }
+    },
+    "abort": {
+      "already_configured": "CoverAutomatic ya está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configuración de CoverAutomatic",
+        "description": "Usa el panel de CoverAutomatic de la barra lateral para configurar la integración. Ve a la entrada CoverAutomatic del menú de la barra lateral."
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "auto_enabled": {
+        "name": "Automatización"
+      },
+      "master_enabled": {
+        "name": "CoverAutomatic"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Estado",
+        "state": {
+          "auto": "Automático",
+          "paused": "En pausa",
+          "manual": "Manual",
+          "locked": "Bloqueado",
+          "venting": "Ventilando",
+          "wind_protected": "Protegido del viento"
+        },
+        "state_attributes": {
+          "rule_id": {
+            "name": "ID de regla"
+          },
+          "rule_name": {
+            "name": "Regla"
+          },
+          "target_position": {
+            "name": "Posición objetivo"
+          }
+        }
+      },
+      "sun_on_facade": {
+        "name": "Sol en la fachada"
+      },
+      "sun_entry_time": {
+        "name": "Hora de llegada del sol a la fachada"
+      },
+      "sun_exit_time": {
+        "name": "Hora en que el sol deja la fachada"
+      }
+    },
+    "select": {
+      "scenario": {
+        "name": "Escenario"
+      }
+    }
+  }
+}
