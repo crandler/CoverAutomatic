@@ -9,7 +9,7 @@ import pytest
 COMPONENT = Path(__file__).parent.parent / "custom_components" / "cover_automatic"
 TRANSLATIONS = COMPONENT / "translations"
 PANEL_JS = COMPONENT / "panel" / "cover-automatic-panel.js"
-LANGUAGES = ("de", "fr")
+LANGUAGES = ("de", "fr", "es")
 
 PLACEHOLDER = re.compile(r"\{\w+\}")
 
