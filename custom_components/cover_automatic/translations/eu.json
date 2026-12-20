@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "CoverAutomatic",
+        "description": "Gehitu CoverAutomatic integrazioa. Gehitu ondoren, konfiguratu dena CoverAutomatic panelean (alboko barran)."
+      }
+    },
+    "abort": {
+      "already_configured": "CoverAutomatic dagoeneko konfiguratuta dago."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CoverAutomatic-en konfigurazioa",
+        "description": "Erabili alboko barrako CoverAutomatic panela integrazioa konfiguratzeko. Joan alboko barrako menuko CoverAutomatic sarrerara."
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "auto_enabled": {
+        "name": "Automatizazioa"
+      },
+      "master_enabled": {
+        "name": "CoverAutomatic"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Egoera",
+        "state": {
+          "auto": "Automatikoa",
+          "paused": "Pausatuta",
+          "manual": "Eskuzkoa",
+          "locked": "Blokeatuta",
+          "venting": "Aireztatzen",
+          "wind_protected": "Haizetik babestuta"
+        },
+        "state_attributes": {
+          "rule_id": {
+            "name": "Arauaren IDa"
+          },
+          "rule_name": {
+            "name": "Araua"
+          },
+          "target_position": {
+            "name": "Xede-posizioa"
+          }
+        }
+      },
+      "sun_on_facade": {
+        "name": "Eguzkia fatxadan"
+      },
+      "sun_entry_time": {
+        "name": "Eguzkia fatxadara iristeko ordua"
+      },
+      "sun_exit_time": {
+        "name": "Eguzkia fatxadatik joateko ordua"
+      }
+    },
+    "select": {
+      "scenario": {
+        "name": "Eszenatokia"
+      }
+    }
+  }
+}
